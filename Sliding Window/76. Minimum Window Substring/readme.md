@@ -1,10 +1,10 @@
 # 🔍 76. Minimum Window Substring
 
 <p align="center">
-  ![LeetCode](https://img.shields.io/badge/LeetCode-76-orange?style=for-the-badge&logo=leetcode)
-  ![Difficulty](https://img.shields.io/badge/Difficulty-Hard-red?style=for-the-badge)
-  ![Language](https://img.shields.io/badge/Language-Java-blue?style=for-the-badge&logo=openjdk)
-  ![Pattern](https://img.shields.io/badge/Pattern-Variable%20Sliding%20Window-purple?style=for-the-badge)
+  <img src="https://img.shields.io/badge/LeetCode-76-orange?style=for-the-badge&amp;logo=leetcode" alt="LeetCode 76"/>
+  <img src="https://img.shields.io/badge/Difficulty-Hard-red?style=for-the-badge" alt="Hard"/>
+  <img src="https://img.shields.io/badge/Language-Java-blue?style=for-the-badge&amp;logo=openjdk" alt="Java"/>
+  <img src="https://img.shields.io/badge/Pattern-Variable_Sliding_Window-purple?style=for-the-badge" alt="Variable Sliding Window"/>
 </p>
 
 > 🎯 **Core Pattern:** Variable-Size Sliding Window + Frequency Array  
