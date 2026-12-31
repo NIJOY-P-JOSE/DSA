@@ -1,23 +1,26 @@
-# 438. Find All Anagrams in a String
+# 🔤 438. Find All Anagrams in a String
 
-**LeetCode:** [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/)  
-**Difficulty:** Medium  
-**Topics:** String, Hash Table, Sliding Window  
-**Pattern:** Fixed-Size Sliding Window + Character Frequency Array  
-**Language:** Java  
-**Status:** Solved
+<p align="center">
+  <img src="https://img.shields.io/badge/LeetCode-438-orange?style=for-the-badge&logo=leetcode" />
+  <img src="https://img.shields.io/badge/Difficulty-Medium-yellow?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Pattern-Fixed%20Sliding%20Window-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Language-Java-red?style=for-the-badge&logo=openjdk" />
+</p>
+
+> 🎯 **Core Pattern:** Fixed-Size Sliding Window + Character Frequency Array  
+> 💡 **Main Idea:** Find every substring whose character frequencies match the given pattern string.
 
 ---
 
-## 1. Problem Statement
+## 📌 1. Problem Statement
 
 Given two strings `s` and `p`, return an array of all the starting indices of `p`'s anagrams in `s`.
 
-An anagram is formed by rearranging the characters of a string. Two strings are anagrams if they contain exactly the same characters with the same frequencies, regardless of their order.
+An **anagram** is a rearrangement of characters that preserves the exact character frequencies.
 
-### Examples
+### 🧪 Examples
 
-**Example 1:**
+**Example 1**
 
 ```text
 Input:  s = "cbaebabacd"
@@ -30,7 +33,7 @@ Explanation:
 "bac" at index 6 is an anagram of "abc".
 ```
 
-**Example 2:**
+**Example 2**
 
 ```text
 Input:  s = "abab"
@@ -39,52 +42,43 @@ Input:  s = "abab"
 Output: [0, 1, 2]
 
 Explanation:
-"ab" at index 0 is an anagram of "ab".
-"ba" at index 1 is an anagram of "ab".
-"ab" at index 2 is an anagram of "ab".
+"ab", "ba", and "ab" are all anagrams of "ab".
 ```
 
-### Constraints
+### ⚙️ Constraints
 
 - `1 <= s.length, p.length <= 3 * 10^4`
-- `s` and `p` consist of lowercase English letters.
+- Both strings contain lowercase English letters only.
 
 ---
 
-## 2. Quick Revision
+## ⚡ 2. Quick Revision
 
-**Core idea:** Find every substring of `s` whose character frequencies match the frequencies of `p`.
+<blockquote>
+  **Remember:** All anagrams of a string have the same length and character frequencies. Their order can be different.
+</blockquote>
 
-Since every anagram of `p` has exactly the same length as `p`, we use a **fixed-size sliding window**.
+### 🧠 Approach at a Glance
 
-### Approach
-
-1. Create two frequency arrays of size 26.
-2. Store the character frequencies of `p` and the initial window of `s`.
-3. Compare both frequency arrays.
-4. Slide the window one character at a time.
-5. Add the incoming character and remove the outgoing character.
-6. Whenever the frequencies match, store the starting index of that window.
-7. Return all matching indices.
-
-**Important difference from LeetCode 567:**
-
-| 567. Permutation in String | 438. Find All Anagrams |
+| Step | Operation |
 |---|---|
-| Return `true` or `false` | Return all matching indices |
-| Stop after the first match | Continue searching for every match |
-| Fixed-size window | Fixed-size window |
-| Frequency array | Frequency array |
+| 1️⃣ | Create two frequency arrays of size 26 |
+| 2️⃣ | Count characters in `p` and the first window of `s` |
+| 3️⃣ | Compare the initial window |
+| 4️⃣ | Slide the window one position at a time |
+| 5️⃣ | Add incoming and remove outgoing characters |
+| 6️⃣ | Store the starting index whenever frequencies match |
+| 7️⃣ | Return all matching indices |
+
+<badge color="success">Key Insight</badge> The window size is always `p.length()`.
 
 ---
 
-## 3. Pattern Recognition
+## 🔍 3. Pattern Recognition
 
 ### Why Fixed-Size Sliding Window?
 
-The problem asks us to find anagrams of `p` inside `s`.
-
-Every anagram of `p` must have the same length as `p`.
+The problem asks us to find every anagram of `p` inside `s`.
 
 For example:
 
@@ -92,97 +86,88 @@ For example:
 p = "abc"
 ```
 
-Possible anagrams:
+Some possible anagrams are:
 
 ```text
-abc
-acb
-bac
-bca
-cab
-cba
+abc    acb    bac
+bca    cab    cba
 ```
 
-Every permutation has length 3.
+Every permutation has exactly 3 characters.
 
 Therefore:
 
-```text
-Window Size = p.length()
-```
+\[
+\boxed{\text{Window Size} = p.length()}
+\]
 
-We don't need to consider substrings of different lengths.
+There is no need to check substrings of different lengths.
 
-### Recognition Triggers
+### 🚩 Recognition Triggers
 
-Look for these clues:
+Think about **Fixed-Size Sliding Window** when a problem asks you to:
 
 - Find anagrams inside another string.
+- Find permutations of a string.
 - Compare character frequencies.
-- Find all substrings of a particular length.
-- Find every occurrence of a permutation.
-- Maintain a window while adding and removing characters.
-
-These clues often indicate **Fixed-Size Sliding Window + Frequency Array**.
+- Find all matching substrings of a fixed length.
 
 ---
 
-## 4. Key Observation
+## 💡 4. Key Observation
 
 Two strings are anagrams if their character frequencies are identical.
 
-For example:
+Consider:
 
 ```text
-p = "abc"
+p      = "abc"
 window = "cba"
 ```
 
-Frequency comparison:
-
 | Character | `p` | `window` |
-|---|---:|---:|
+|:---:|---:|---:|
 | a | 1 | 1 |
 | b | 1 | 1 |
 | c | 1 | 1 |
 | Other characters | 0 | 0 |
 
-Both frequency arrays are identical.
+Both frequency arrays are equal.
 
 Therefore, `"cba"` is an anagram of `"abc"`.
 
-**Important:** Character order does not matter, but character frequency does.
+### 🔢 Why Frequency Arrays?
 
----
+Both strings contain only lowercase English letters.
 
-## 5. Approach: Frequency Array + Sliding Window
-
-Since both strings contain only lowercase English letters, we can use an integer array of size 26.
+We can represent their character frequencies using an array of size 26 instead of a HashMap.
 
 ```java
 int[] pFreq = new int[26];
 int[] window = new int[26];
 ```
 
-Each array index represents a lowercase character.
+Character-to-index mapping:
 
-| Character | Array Index |
-|---|---:|
+| Character | Index |
+|:---:|---:|
 | a | 0 |
 | b | 1 |
 | c | 2 |
 | ... | ... |
 | z | 25 |
 
-We use:
+The conversion is:
 
 ```java
 s.charAt(i) - 'a'
 ```
 
-to convert a character into its corresponding array index.
+---
 
-### Step 1: Initialize variables
+## 🛠️ 5. Approach — Step by Step
+
+### 1️⃣ Initialize Variables
 
 ```java
 int[] pFreq = new int[26];
@@ -194,24 +179,24 @@ int n = p.length();
 int m = s.length();
 ```
 
-- `pFreq` stores the frequencies of characters in `p`.
-- `window` stores the frequencies of the current window in `s`.
-- `result` stores the starting indices of matching windows.
-- `n` represents the length of `p`.
-- `m` represents the length of `s`.
+- `pFreq` → Frequency of characters in `p`.
+- `window` → Frequency of characters in the current window of `s`.
+- `result` → Stores all matching starting indices.
+- `n` → Length of `p`.
+- `m` → Length of `s`.
 
-### Step 2: Handle the length condition
+### 2️⃣ Handle Length Condition
 
 ```java
 if(n > m)
     return result;
 ```
 
-If `p` is longer than `s`, there cannot be any anagram of `p` inside `s`.
+If `p` is longer than `s`, it is impossible to find an anagram.
 
-Return the empty list immediately.
+Return an empty list.
 
-### Step 3: Build the frequency arrays
+### 3️⃣ Build Frequency Arrays
 
 ```java
 for(int i = 0; i < n; i++){
@@ -220,10 +205,10 @@ for(int i = 0; i < n; i++){
 }
 ```
 
-This loop performs two operations simultaneously:
+This single loop performs two operations:
 
-1. Counts the character frequencies of `p`.
-2. Counts the first `n` characters of `s`, which form the initial window.
+- Counts the character frequencies of `p`.
+- Builds the first window of `s`.
 
 For example:
 
@@ -234,7 +219,7 @@ p = "abc"
 Initial window = "cba"
 ```
 
-### Step 4: Check the initial window
+### 4️⃣ Check the Initial Window
 
 ```java
 if(Arrays.equals(pFreq, window)){
@@ -242,18 +227,21 @@ if(Arrays.equals(pFreq, window)){
 }
 ```
 
-`Arrays.equals()` compares the contents of both frequency arrays.
+`Arrays.equals()` compares the contents of both arrays.
 
 If they match, the initial window is an anagram of `p`.
 
-Since the initial window starts at index `0`, we add `0` to the result.
+Its starting index is `0`.
 
-### Step 5: Slide the window
+### 5️⃣ Slide the Window
 
 ```java
 for(int right = n; right < m; right++){
+
+    // Add incoming character
     window[s.charAt(right) - 'a']++;
 
+    // Remove outgoing character
     window[s.charAt(right - n) - 'a']--;
 
     if(Arrays.equals(pFreq, window)){
@@ -262,27 +250,25 @@ for(int right = n; right < m; right++){
 }
 ```
 
-This is the main part of the solution.
+This is the most important part of the solution.
 
-When the window moves one position to the right:
-
-**A. Add the incoming character**
+**➕ Add the incoming character**
 
 ```java
 window[s.charAt(right) - 'a']++;
 ```
 
-The character at index `right` enters the window, so we increase its frequency.
+The character at index `right` enters the window. Increase its frequency.
 
-**B. Remove the outgoing character**
+**➖ Remove the outgoing character**
 
 ```java
 window[s.charAt(right - n) - 'a']--;
 ```
 
-The character at index `right - n` leaves the window, so we decrease its frequency.
+The character at index `right - n` leaves the window. Decrease its frequency.
 
-**C. Compare the frequencies**
+**✅ Check for an anagram**
 
 ```java
 if(Arrays.equals(pFreq, window)){
@@ -290,118 +276,106 @@ if(Arrays.equals(pFreq, window)){
 }
 ```
 
-If the frequencies match, the current window is an anagram.
+If both frequency arrays match, store the starting index.
 
-We calculate its starting index and add it to the result.
-
-### Step 6: Return all matching indices
+### 6️⃣ Return the Result
 
 ```java
 return result;
 ```
 
-Unlike LeetCode 567, we cannot stop after finding the first match.
+Unlike LeetCode 567, we must not stop after finding the first match.
 
-We must continue sliding until every possible window has been checked.
+Continue checking every possible window.
 
 ---
 
-## 6. Visual Dry Run
+## 👀 6. Visual Dry Run
 
-Consider:
+Let's understand the window movement using:
 
 ```text
 s = "cbaebabacd"
 p = "abc"
 ```
 
-The length of `p` is 3.
+Window size = `3`
 
-Therefore:
-
-```text
-Window Size = 3
-```
-
-We compare every substring of length 3 against the frequency array of `"abc"`.
-
-### Window Movement
+### 🔄 Window Movement
 
 ```text
-s = c b a e b a b a c d
-    └─────┘
-      cba
+Index:  0 1 2 3 4 5 6 7 8 9
+        c b a e b a b a c d
+        └─────┘
+          cba
 ```
 
 The first window is `"cba"`.
 
-It is an anagram of `"abc"`.
+It matches `"abc"`.
 
-Add index `0`.
+<badge color="success">Match found</badge> Starting index = `0`
 
-Now move the window:
+Now the window moves one position:
 
 ```text
-s = c b a e b a b a c d
-      └─────┘
-        bae
+c b a e b a b a c d
+  └─────┘
+    bae
 ```
 
-The incoming character is `e`, and the outgoing character is `c`.
+- Incoming character: `e`
+- Outgoing character: `c`
+- New window: `bae`
+- Result: No match.
 
-The new window is `"bae"`, which is not an anagram.
+The process continues:
 
-Continue:
-
-| Window | Starting Index | Match? |
+| 🔢 Window | Starting Index | Result |
 |---|---:|---|
-| cba | 0 | Yes |
-| bae | 1 | No |
-| aeb | 2 | No |
-| eba | 3 | No |
-| bab | 4 | No |
-| aba | 5 | No |
-| bac | 6 | Yes |
-| acd | 7 | No |
+| `cba` | 0 | ✅ Match |
+| `bae` | 1 | ❌ |
+| `aeb` | 2 | ❌ |
+| `eba` | 3 | ❌ |
+| `bab` | 4 | ❌ |
+| `aba` | 5 | ❌ |
+| `bac` | 6 | ✅ Match |
+| `acd` | 7 | ❌ |
 
-### Frequency comparison for matching windows
-
-**Window 1: `"cba"`**
-
-| Character | `p = abc` | `cba` |
-|---|---:|---:|
-| a | 1 | 1 |
-| b | 1 | 1 |
-| c | 1 | 1 |
-
-Match found at index `0`.
-
-**Window 2: `"bac"`**
-
-| Character | `p = abc` | `bac` |
-|---|---:|---:|
-| a | 1 | 1 |
-| b | 1 | 1 |
-| c | 1 | 1 |
-
-Match found at index `6`.
-
-Final result:
+### 🎯 Final Result
 
 ```text
 [0, 6]
 ```
 
+### 🧩 Why Does the Window Size Stay Constant?
+
+Each movement performs two operations:
+
+```text
+      Remove one character
+               ↓
+[c][b][a]  →  [b][a][e]
+                  ↑
+          Add one character
+```
+
+One character enters, and one character leaves.
+
+Therefore, the window always has exactly `n` characters.
+
 ---
 
-## 7. Java Implementation
+## 💻 7. Java Implementation
 
-### My Solution
+### ✅ My Solution
 
 ```java
+import java.util.*;
+
 class Solution {
     public List<Integer> findAnagrams(String s, String p) {
-        
+
         int[] pFreq = new int[26];
         int[] window = new int[26];
 
@@ -423,6 +397,7 @@ class Solution {
         }
 
         for(int right = n; right < m; right++){
+
             window[s.charAt(right) - 'a']++;
             window[s.charAt(right - n) - 'a']--;
 
@@ -436,31 +411,29 @@ class Solution {
 }
 ```
 
-**Note:** The implementation uses `List`, `ArrayList`, and `Arrays` from `java.util`, as supported by LeetCode's Java environment.
-
 ---
 
-## 8. Understanding the Important Index Calculations
+## 🎯 8. Understanding the Index Calculations
 
-Three expressions are particularly important in this solution.
+Three expressions are especially important.
 
-### 1. Incoming character
+### ➕ Incoming Character
 
 ```java
 s.charAt(right)
 ```
 
-The character at `right` is the new character entering the window.
+The character at `right` enters the window.
 
-### 2. Outgoing character
+### ➖ Outgoing Character
 
 ```java
 s.charAt(right - n)
 ```
 
-The window has length `n`. Therefore, when a new character enters, the character at `right - n` leaves.
+The current window has length `n`. When a new character enters, the character at `right - n` leaves.
 
-### 3. Starting index
+### 📍 Starting Index
 
 ```java
 right - n + 1
@@ -470,9 +443,9 @@ The current window ends at `right` and has length `n`.
 
 Therefore:
 
-```text
-Starting Index = Ending Index - Window Size + 1
-```
+\[
+\boxed{\text{Starting Index} = \text{Right} - \text{Window Size} + 1}
+\]
 
 Example:
 
@@ -484,11 +457,11 @@ Starting Index = 8 - 3 + 1
                = 6
 ```
 
-So the current window starts at index `6`.
+The current window starts at index `6`.
 
 ---
 
-## 9. Complexity Analysis
+## ⏱️ 9. Complexity Analysis
 
 Let:
 
@@ -497,89 +470,52 @@ Let:
 
 | Operation | Time Complexity |
 |---|---|
-| Initialize frequency arrays | O(n) |
-| Build initial window | O(n) |
+| Build frequency arrays | O(n) |
+| Create initial window | O(n) |
 | Slide through `s` | O(m × 26) |
 | Compare frequency arrays | O(26) per window |
 
-Since the array always has 26 elements, its comparison takes constant time.
+Because the alphabet has a fixed size of 26, frequency comparison takes constant time.
 
-**Overall Time Complexity: O(m)**
+<grid columns={2} gap={2}>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={1}>
+      <text color="secondary" size="xs" weight="semibold">TIME COMPLEXITY</text>
+      <title size="2xl" color="success">O(m)</title>
+      <caption>Linear time</caption>
+    </box>
+  </grid-item>
+  <grid-item>
+    <box border radius="lg" padding={3} gap={1}>
+      <text color="secondary" size="xs" weight="semibold">AUXILIARY SPACE</text>
+      <title size="2xl" color="success">O(1)</title>
+      <caption>Two fixed-size arrays</caption>
+    </box>
+  </grid-item>
+</grid>
 
-**Auxiliary Space Complexity: O(1)**
-
-We use two arrays of fixed size 26. The output list requires additional O(k) space, where `k` is the number of matching indices. This output space is excluded from auxiliary space complexity.
+**Note:** The result list requires O(k) additional space, where `k` is the number of matching indices. This output space is excluded from auxiliary space complexity.
 
 ---
 
-## 10. Common Mistakes
+## ⚠️ 10. Common Mistakes
 
-1. **Using a variable-size window:** Every anagram must have the same length as `p`. Use a fixed-size window.
-2. **Forgetting the initial window:** The first window starts at index `0`, so check it before sliding.
-3. **Not removing the outgoing character:** This causes the frequency array to contain characters from previous windows.
-4. **Using the wrong starting index:** Use `right - n + 1`, not `right`.
-5. **Returning immediately after a match:** We need all matching indices, so continue searching.
-6. **Checking only whether characters exist:** Frequencies must match, not just character presence.
+| Mistake | Correct Approach |
+|---|---|
+| Using a variable-size window | Use a fixed-size window of `p.length()` |
+| Forgetting the initial window | Check index `0` before sliding |
+| Not removing the outgoing character | Decrease its frequency |
+| Using `right` as the answer index | Use `right - n + 1` |
+| Returning after the first match | Collect all matching indices |
+| Checking only character presence | Compare character frequencies |
 
 ---
 
-## 11. Related Problems
+## 🔗 11. Related Problems
 
 | Problem | Pattern |
 |---|---|
 | [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Fixed-Size Sliding Window + Frequency Array |
 | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Variable-Size Sliding Window |
 | [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | Variable-Size Sliding Window |
-| [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/) | Fixed-Size Sliding Window |
-
-### Connection with Problem 567
-
-Both 567 and 438 use the same core technique:
-
-```text
-Build frequency arrays
-        ↓
-Create initial window
-        ↓
-Compare frequencies
-        ↓
-Slide the window
-        ↓
-Add incoming character
-        ↓
-Remove outgoing character
-        ↓
-Compare again
-```
-
-The only major difference is the result handling:
-
-- **567:** Return `true` when the first matching window is found.
-- **438:** Store every matching window's starting index.
-
----
-
-## 12. Placement Takeaways
-
-After solving 567 and 438, the fixed-size sliding window pattern should become more familiar.
-
-Key concepts to remember:
-
-- Identify when the window size is fixed.
-- Use frequency arrays for lowercase English character comparisons.
-- Update only the incoming and outgoing elements.
-- Calculate the starting index correctly.
-- Continue searching when the problem asks for all matches.
-- Understand the difference between checking whether a match exists and collecting every match.
-
-### Pattern Cheat Sheet
-
-| Problem Clue | Technique |
-|---|---|
-| Find a permutation | Fixed-Size Sliding Window |
-| Find all anagrams | Fixed-Size Sliding Window |
-| Compare character frequencies | Frequency Array |
-| Find every matching substring | Store starting indices |
-| Window moves by one position | Add incoming, remove outgoing |
-
-**Core takeaway:** When a problem asks you to find anagrams inside a string, think of character frequency matching with a fixed-size sliding window.
+| [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum
